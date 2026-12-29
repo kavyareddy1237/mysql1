@@ -1,0 +1,118 @@
+CREATE DATABASE CollegeId;
+use CollegeId;
+CREATE TABLE CollegeDB(
+	roll INT PRIMARY KEY,
+    name VARCHAR(50),
+    mark decimal(4,2),
+    age int(100)
+);
+insert into CollegeDB(roll,name,mark,age)values
+(1,"kavya",80,20),
+(2,"padhu",90,21),
+(3,"jyothi",60,22);
+select * from CollegeDB;
+select roll,name,mark from CollegeDB where roll=3;
+CREATE DATABASE HOUSE;
+use HOUSE;
+CREATE TABLE HOUSEDETAILS(
+HOUSENO int(49),
+NAME varchar(100),
+PINCODE int(100));
+INSERT INTO HOUSEDETAILS(HOUSENO,NAME,PINCODE) VALUES
+(1,"KAVYA",3434340),
+(2,"SAI",5678765),
+(3,"MANI",890765);
+SELECT *FROM HOUSEDETAILS;
+UPDATE CollegeDB
+set mark = 80
+where roll=1;
+set sql_safe_update=0;
+DELETE FROM CollegeDB
+where roll=2;
+set sql_safe_updates=1;
+select *from CollegeDB;
+ALTER TABLE CollegeDB
+ADD email varchar(100);
+select *from CollegeDB;
+update CollegeDB
+set email="kavya@gmail.com" where roll= 3;
+update CollegeDB
+set email="kavya@gmail.com" where roll = 1;
+ALTER TABLE CollegeDB
+MODIFY name varchar(100);
+desc CollegeDB;
+ALTER TABLE CollegeDB
+rename column name to student_name;
+desc CollegeDB;
+TRUNCATE TABLE CollegeDB;
+select *from CollegeDB;
+CREATE DATABASE CompanyDB;
+use CompanyDB; 
+
+CREATE DATABASE CompanyDB;
+USE CompanyDB;
+CREATE TABLE Employee (
+    employee_id INT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT,
+    salary DECIMAL(10,2),
+    department VARCHAR(50)
+);
+INSERT INTO Employee VALUES
+(101, 'KAVYA', 25, 30000, 'IT'),
+(102, 'MANI', 28, 35000, 'HR'),
+(103, 'SAI', 30, 40000, 'Finance'),
+(104, 'PURVI', 26, 32000, 'IT'),
+(105, 'VITHIKA', 29, 38000, 'Marketing');
+SELECT * FROM Employee;
+UPDATE Employee
+SET salary = 45000
+WHERE employee_id = 103;
+ALTER TABLE Employee
+ADD email VARCHAR(100);
+DELETE FROM Employee
+WHERE employee_id = 105;
+SELECT * FROM Employee;
+
+CREATE TABLE person(
+person_id INT PRIMARY KEY,
+name varchar(100)
+);
+CREATE TABLE passport(
+passport_id INT PRIMARY KEY,
+passport_number varchar(30),
+person_id INT UNIQUE,
+FOREIGN KEY(person_id)
+REFERENCES person(person_id)
+);
+INSERT INTO person values(1,'kavya'),(2,'sai');
+INSERT INTO passport values(1012,'4323',1),(2323,'4368',2);
+SELECT *FROM passport;
+SELECT *FROM person;
+
+CREATE TABLE Departmnet (
+dept_id INT PRIMARY KEY,
+dept_name varchar(100)
+);
+CREATE TABLE Employee(
+dept_id INT PRIMARY KEY,
+dept_name varchar(50),
+salary decimal(10,2),
+dept_id INT,
+FOREIGN KEY (dept_id)
+REFERENCES Department(dept_id)
+);
+desc Employee;
+INSERT INTO Department values (20,'IT'),(30,'HR'),(40,'Sales');
+INSERT INTO Employee values
+ 
+
+CREATE TABLE children (
+children_id INT,
+name varchar(50) NOT NULL,
+age int
+);
+INSERT INTO children
+values(101,'sai',21);
+INSERT INTO children
+values(102,'mani',20);
