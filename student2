@@ -1,0 +1,31 @@
+CREATE TABLE children (
+children_id INT,
+name varchar(50) NOT NULL,
+age int
+);
+INSERT INTO children
+values(101,'sai',21);
+INSERT INTO children
+values(102,'mani',20);
+
+CREATE TABLE childrens(
+childrens_id INT,
+name varchar(50),
+email varchar(100) UNIQUE
+);
+INSERT INTO childrens
+values(101,'sai','sai@gmail.com');
+INSERT INTO childrens
+values(102,'kavya','kavya@gmail.com');
+select *from childrens;
+
+CREATE TABLE children3(
+child_id INT PRIMARY KEY,
+child_name varchar(50),
+city varchar(50) DEFAULT 'Kadapa'
+);
+INSERT INTO children3
+(child_id, child_name)
+values
+(101,'kavya');
+select * from children3;
